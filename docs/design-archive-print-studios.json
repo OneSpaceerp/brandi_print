@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "domain": "Graphic Design Studios, Bespoke Print Foundries & Online Print Configurators",
+    "date": "2026-11-30",
+    "skillsApplied": ["design-archivist", "design-trend-analyzer", "design-system-generator"],
+    "trendMatch": {
+      "primary": { "id": "swiss-modern", "name": "Swiss Modern Revival + Tactile Print Craft", "confidence": 0.91 },
+      "secondary": { "id": "glassmorphism", "name": "Liquid Glass Functional Chrome (Apple HIG Scoped)", "confidence": 0.78 }
+    },
+    "seedBenchmarks": [
+      "MOO.com (Tactile paper photography, Luxe edge-painted seam showcases, effortless pack configurator)",
+      "Pressision / Baddeley Brothers (Heritage foil stamping meets precision industrial engineering)",
+      "Pentagram & Vignelli Archive (Mathematical Swiss grid rules, crop/registration marks as structural ornament)",
+      "Blume Print Studio (Interactive GSM weight & finish comparison)",
+      "Linear / Stripe Craft (Hairline rules, crisp Space Grotesk + Mono technical spec readouts)"
+    ]
+  },
+  "patterns": {
+    "dominant": [
+      "Clean light paper-stock backgrounds (#F8FAFE / #FFFFFF) so CMYK print mockups render with accurate color perception",
+      "Real-time unit price & turnaround calculator visible alongside paper/finish choices",
+      "Clear visual distinction between matte, soft-touch velvet, gold foil, and spot UV finishes"
+    ],
+    "emerging": [
+      "Interactive 3D-tilting physical print proof previewers responding to pointer light reflection (simulating metallic gold foil and raised spot UV)",
+      "Instant client-side preflight checks (300 DPI, 3mm bleed safe-zone overlay, CMYK ink coverage) before checkout",
+      "Calm, jargon-free inline explanations of print specs (GSM, Bleed, Dieline) for non-designers (Design Justice alignment)"
+    ],
+    "deprecated": [
+      "Cluttered discount-coupon popups and flashing red urgency timers",
+      "Opaque jargon walls ('Select 4/4 AQ Coating C2S 14pt') with zero visual or plain-English context",
+      "Forced account creation prior to viewing pricing or shipping turnaround",
+      "Repeating cartoon mascots on every card instead of integrating brand character as refined studio craft"
+    ],
+    "outlierDifferentiators": [
+      "B-01 Press Unit ('Brandi Bot') integrated as an architectural OLED Visor preflight instrument + Hero interactive press showcase",
+      "Built-in Corporate Identity Program (CIP) Bundle Studio & Multi-Format Campaign Banner Previewer in the same workspace"
+    ]
+  }
+}

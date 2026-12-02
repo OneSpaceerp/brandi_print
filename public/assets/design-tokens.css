@@ -1,0 +1,98 @@
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+  --primitive-color-cobalt-50: #EFF5FF;
+  --primitive-color-cobalt-100: #DAE7FB;
+  --primitive-color-cobalt-200: #B6D0F7;
+  --primitive-color-cobalt-300: #82AEF0;
+  --primitive-color-cobalt-400: #437CE2;
+  --primitive-color-cobalt-500: #0138A6;
+  --primitive-color-cobalt-600: #002B85;
+  --primitive-color-cobalt-700: #022066;
+  --primitive-color-cobalt-800: #021545;
+  --primitive-color-cobalt-900: #010B26;
+  --primitive-color-solar-50: #FFFBEB;
+  --primitive-color-solar-100: #FFF3C4;
+  --primitive-color-solar-200: #FFE588;
+  --primitive-color-solar-300: #FFD644;
+  --primitive-color-solar-400: #FDC803;
+  --primitive-color-solar-500: #FDC803;
+  --primitive-color-solar-600: #D4A300;
+  --primitive-color-solar-700: #8F6800;
+  --primitive-color-solar-800: #664900;
+  --primitive-color-solar-900: #3D2B00;
+  --primitive-color-paper-white: #FFFFFF;
+  --primitive-color-paper-cotton: #F8FAFE;
+  --primitive-color-paper-porcelain: #EEF3FB;
+  --primitive-color-paper-rule: #D8E2F0;
+  --primitive-color-paper-slate: #475569;
+  --primitive-color-paper-ink: #0F1D3A;
+  --primitive-color-calm-teal: #1F7A6E;
+  --primitive-color-calm-ochre: #B47800;
+  --primitive-color-calm-terracotta: #B8523B;
+  --primitive-spacing-1: 0.25rem;
+  --primitive-spacing-2: 0.5rem;
+  --primitive-spacing-3: 0.75rem;
+  --primitive-spacing-4: 1rem;
+  --primitive-spacing-6: 1.5rem;
+  --primitive-spacing-8: 2rem;
+  --primitive-spacing-12: 3rem;
+  --primitive-spacing-16: 4rem;
+  --primitive-spacing-24: 6rem;
+  --primitive-fontSize-xs: 0.75rem;
+  --primitive-fontSize-sm: 0.875rem;
+  --primitive-fontSize-base: 1rem;
+  --primitive-fontSize-lg: 1.125rem;
+  --primitive-fontSize-xl: 1.25rem;
+  --primitive-fontSize-2xl: 1.5rem;
+  --primitive-fontSize-3xl: 2rem;
+  --primitive-fontSize-4xl: 2.75rem;
+  --primitive-fontSize-5xl: 3.75rem;
+  --primitive-radius-sm: 0.375rem;
+  --primitive-radius-md: 0.625rem;
+  --primitive-radius-lg: 1rem;
+  --primitive-radius-xl: 1.5rem;
+  --primitive-radius-full: 9999px;
+  --primitive-duration-fast: 150ms;
+  --primitive-duration-normal: 240ms;
+  --primitive-duration-slow: 380ms;
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-background: #F8FAFE;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EEF3FB;
+  --color-foreground: #0F1D3A;
+  --color-muted-foreground: #475569;
+  --color-primary: #0138A6;
+  --color-primary-hover: #002B85;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #021545;
+  --color-secondary-foreground: #FFFFFF;
+  --color-accent: #FDC803;
+  --color-accent-foreground: #021545;
+  --color-accent-text-safe: #8F6800;
+  --color-border: #D8E2F0;
+  --color-ring: #0138A6;
+  --color-success: #1F7A6E;
+  --color-warning: #B47800;
+  --color-error: #B8523B;
+}
+
+/* === COMPONENTS === */
+:root {
+  --button-primary-bg: #0138A6;
+  --button-primary-fg: #FFFFFF;
+  --button-accent-bg: #FDC803;
+  --button-accent-fg: #021545;
+  --button-radius: 0.625rem;
+  --card-bg: #FFFFFF;
+  --card-border: #D8E2F0;
+  --card-radius: 1rem;
+  --visor-bg: #021545;
+  --visor-eye: #FFFFFF;
+  --visor-ring: #FDC803;
+}

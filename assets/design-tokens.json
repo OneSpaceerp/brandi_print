@@ -1,0 +1,120 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "brand": "Brandi Print",
+  "primitive": {
+    "color": {
+      "cobalt": {
+        "50": { "$value": "#EFF5FF", "$type": "color", "oklch": "oklch(97.2% 0.014 256.0)" },
+        "100": { "$value": "#DAE7FB", "$type": "color", "oklch": "oklch(92.4% 0.032 256.4)" },
+        "200": { "$value": "#B6D0F7", "$type": "color", "oklch": "oklch(84.8% 0.068 257.5)" },
+        "300": { "$value": "#82AEF0", "$type": "color", "oklch": "oklch(74.2% 0.118 259.0)" },
+        "400": { "$value": "#437CE2", "$type": "color", "oklch": "oklch(59.6% 0.168 260.4)" },
+        "500": { "$value": "#0138A6", "$type": "color", "oklch": "oklch(38.8% 0.198 261.5)" },
+        "600": { "$value": "#002B85", "$type": "color", "oklch": "oklch(32.5% 0.172 262.0)" },
+        "700": { "$value": "#022066", "$type": "color", "oklch": "oklch(26.8% 0.138 263.0)" },
+        "800": { "$value": "#021545", "$type": "color", "oklch": "oklch(20.6% 0.098 263.8)" },
+        "900": { "$value": "#010B26", "$type": "color", "oklch": "oklch(14.5% 0.072 264.2)" }
+      },
+      "solar": {
+        "50": { "$value": "#FFFBEB", "$type": "color", "oklch": "oklch(98.5% 0.026 95.0)" },
+        "100": { "$value": "#FFF3C4", "$type": "color", "oklch": "oklch(95.6% 0.068 93.0)" },
+        "200": { "$value": "#FFE588", "$type": "color", "oklch": "oklch(91.8% 0.118 91.0)" },
+        "300": { "$value": "#FFD644", "$type": "color", "oklch": "oklch(88.2% 0.155 90.0)" },
+        "400": { "$value": "#FDC803", "$type": "color", "oklch": "oklch(85.2% 0.176 89.2)" },
+        "500": { "$value": "#FDC803", "$type": "color", "oklch": "oklch(85.2% 0.176 89.2)" },
+        "600": { "$value": "#D4A300", "$type": "color", "oklch": "oklch(74.0% 0.154 86.5)" },
+        "700": { "$value": "#8F6800", "$type": "color", "oklch": "oklch(53.0% 0.125 84.0)" },
+        "800": { "$value": "#664900", "$type": "color", "oklch": "oklch(41.2% 0.098 82.0)" },
+        "900": { "$value": "#3D2B00", "$type": "color", "oklch": "oklch(28.5% 0.068 80.0)" }
+      },
+      "paper": {
+        "white": { "$value": "#FFFFFF", "$type": "color", "oklch": "oklch(100% 0 0)" },
+        "cotton": { "$value": "#F8FAFE", "$type": "color", "oklch": "oklch(98.5% 0.007 256.0)" },
+        "porcelain": { "$value": "#EEF3FB", "$type": "color", "oklch": "oklch(96.0% 0.015 256.0)" },
+        "rule": { "$value": "#D8E2F0", "$type": "color", "oklch": "oklch(90.8% 0.020 256.0)" },
+        "slate": { "$value": "#475569", "$type": "color", "oklch": "oklch(44.6% 0.030 256.8)" },
+        "ink": { "$value": "#0F1D3A", "$type": "color", "oklch": "oklch(23.5% 0.065 262.0)" }
+      },
+      "calm": {
+        "teal": { "$value": "#1F7A6E", "$type": "color", "oklch": "oklch(52.4% 0.088 182.0)" },
+        "ochre": { "$value": "#B47800", "$type": "color", "oklch": "oklch(58.2% 0.132 78.0)" },
+        "terracotta": { "$value": "#B8523B", "$type": "color", "oklch": "oklch(52.8% 0.138 32.0)" }
+      }
+    },
+    "spacing": {
+      "1": { "$value": "0.25rem", "$type": "dimension" },
+      "2": { "$value": "0.5rem", "$type": "dimension" },
+      "3": { "$value": "0.75rem", "$type": "dimension" },
+      "4": { "$value": "1rem", "$type": "dimension" },
+      "6": { "$value": "1.5rem", "$type": "dimension" },
+      "8": { "$value": "2rem", "$type": "dimension" },
+      "12": { "$value": "3rem", "$type": "dimension" },
+      "16": { "$value": "4rem", "$type": "dimension" },
+      "24": { "$value": "6rem", "$type": "dimension" }
+    },
+    "fontSize": {
+      "xs": { "$value": "0.75rem", "$type": "dimension" },
+      "sm": { "$value": "0.875rem", "$type": "dimension" },
+      "base": { "$value": "1rem", "$type": "dimension" },
+      "lg": { "$value": "1.125rem", "$type": "dimension" },
+      "xl": { "$value": "1.25rem", "$type": "dimension" },
+      "2xl": { "$value": "1.5rem", "$type": "dimension" },
+      "3xl": { "$value": "2rem", "$type": "dimension" },
+      "4xl": { "$value": "2.75rem", "$type": "dimension" },
+      "5xl": { "$value": "3.75rem", "$type": "dimension" }
+    },
+    "radius": {
+      "sm": { "$value": "0.375rem", "$type": "dimension" },
+      "md": { "$value": "0.625rem", "$type": "dimension" },
+      "lg": { "$value": "1rem", "$type": "dimension" },
+      "xl": { "$value": "1.5rem", "$type": "dimension" },
+      "full": { "$value": "9999px", "$type": "dimension" }
+    },
+    "duration": {
+      "fast": { "$value": "150ms", "$type": "duration" },
+      "normal": { "$value": "240ms", "$type": "duration" },
+      "slow": { "$value": "380ms", "$type": "duration" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "background": { "$value": "{primitive.color.paper.cotton}", "$type": "color" },
+      "surface": { "$value": "{primitive.color.paper.white}", "$type": "color" },
+      "surface-subtle": { "$value": "{primitive.color.paper.porcelain}", "$type": "color" },
+      "foreground": { "$value": "{primitive.color.paper.ink}", "$type": "color" },
+      "muted-foreground": { "$value": "{primitive.color.paper.slate}", "$type": "color" },
+      "primary": { "$value": "{primitive.color.cobalt.500}", "$type": "color" },
+      "primary-hover": { "$value": "{primitive.color.cobalt.600}", "$type": "color" },
+      "primary-foreground": { "$value": "{primitive.color.paper.white}", "$type": "color" },
+      "secondary": { "$value": "{primitive.color.cobalt.800}", "$type": "color" },
+      "secondary-foreground": { "$value": "{primitive.color.paper.white}", "$type": "color" },
+      "accent": { "$value": "{primitive.color.solar.500}", "$type": "color" },
+      "accent-foreground": { "$value": "{primitive.color.cobalt.800}", "$type": "color" },
+      "accent-text-safe": { "$value": "{primitive.color.solar.700}", "$type": "color" },
+      "border": { "$value": "{primitive.color.paper.rule}", "$type": "color" },
+      "ring": { "$value": "{primitive.color.cobalt.500}", "$type": "color" },
+      "success": { "$value": "{primitive.color.calm.teal}", "$type": "color" },
+      "warning": { "$value": "{primitive.color.calm.ochre}", "$type": "color" },
+      "error": { "$value": "{primitive.color.calm.terracotta}", "$type": "color" }
+    }
+  },
+  "component": {
+    "button": {
+      "primary-bg": { "$value": "{semantic.color.primary}", "$type": "color" },
+      "primary-fg": { "$value": "{semantic.color.primary-foreground}", "$type": "color" },
+      "accent-bg": { "$value": "{semantic.color.accent}", "$type": "color" },
+      "accent-fg": { "$value": "{semantic.color.accent-foreground}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" }
+    },
+    "card": {
+      "bg": { "$value": "{semantic.color.surface}", "$type": "color" },
+      "border": { "$value": "{semantic.color.border}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.lg}", "$type": "dimension" }
+    },
+    "visor": {
+      "bg": { "$value": "{primitive.color.cobalt.800}", "$type": "color" },
+      "eye": { "$value": "{primitive.color.paper.white}", "$type": "color" },
+      "ring": { "$value": "{primitive.color.solar.500}", "$type": "color" }
+    }
+  }
+}

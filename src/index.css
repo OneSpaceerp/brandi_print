@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BRANDI PRINT — THREE-TIER OKLCH DESIGN SYSTEM (DEFAULT ARABIC 'CAIRO' + RTL)
+   Extracted from logo.png (#0138A6 Royal Cobalt, #FDC803 Solar Gold,
+   #021545 Visor Midnight Navy, #DAE7FB Ceramic Studio Ice)
+   ========================================================================== */
+
+:root {
+  /* Tier 1: Primitive OKLCH Palette */
+  --oklch-cobalt-50:  oklch(97.2% 0.014 256.0);
+  --oklch-cobalt-100: oklch(92.4% 0.032 256.4); /* #DAE7FB Robot Shell Ice */
+  --oklch-cobalt-200: oklch(84.8% 0.068 257.5);
+  --oklch-cobalt-400: oklch(59.6% 0.168 260.4);
+  --oklch-cobalt-500: oklch(38.8% 0.198 261.5); /* #0138A6 Brandi Royal Cobalt */
+  --oklch-cobalt-600: oklch(32.5% 0.172 262.0); /* #002B85 */
+  --oklch-cobalt-800: oklch(20.6% 0.098 263.8); /* #021545 B-01 Visor Midnight */
+  --oklch-cobalt-900: oklch(14.5% 0.072 264.2); /* #010B26 Deep Press Ink */
+
+  --oklch-solar-100:  oklch(95.6% 0.068 93.0);
+  --oklch-solar-400:  oklch(87.0% 0.168 89.5);
+  --oklch-solar-500:  oklch(85.2% 0.176 89.2);  /* #FDC803 Print Solar Gold */
+  --oklch-solar-600:  oklch(74.0% 0.154 86.5);
+  --oklch-solar-700:  oklch(53.0% 0.125 84.0);  /* #8F6800 Accessible Ink Gold (5.06:1 on White) */
+
+  --oklch-paper-white: oklch(100% 0 0);
+  --oklch-paper-cotton: oklch(98.5% 0.007 256.0); /* #F8FAFE Uncoated Studio Stock */
+  --oklch-paper-porcelain: oklch(95.8% 0.016 256.0);
+  --oklch-paper-rule: oklch(90.4% 0.022 256.0);
+  --oklch-ink-body: oklch(23.5% 0.065 262.0);
+  --oklch-ink-muted: oklch(43.8% 0.032 256.8);
+
+  /* Design-Justice Calm Semantic Feedback Tokens */
+  --oklch-calm-teal: oklch(51.5% 0.088 182.0);
+  --oklch-calm-ochre: oklch(53.5% 0.122 76.0);
+  --oklch-calm-terracotta: oklch(51.2% 0.138 32.0);
+
+  /* Tier 2: Semantic Tokens */
+  --bg-canvas: var(--oklch-paper-cotton);
+  --bg-surface: var(--oklch-paper-white);
+  --bg-subtle: var(--oklch-paper-porcelain);
+  --bg-midnight: var(--oklch-cobalt-800);
+  --bg-obsidian: var(--oklch-cobalt-900);
+
+  --text-primary: var(--oklch-ink-body);
+  --text-heading: var(--oklch-cobalt-800);
+  --text-muted: var(--oklch-ink-muted);
+  --text-on-dark: var(--oklch-paper-white);
+
+  --brand-primary: var(--oklch-cobalt-500);
+  --brand-primary-hover: var(--oklch-cobalt-600);
+  --brand-accent: var(--oklch-solar-500);
+  --brand-accent-ink: var(--oklch-solar-700);
+  --border-hairline: var(--oklch-paper-rule);
+
+  --status-success: var(--oklch-calm-teal);
+  --status-warning: var(--oklch-calm-ochre);
+  --status-error: var(--oklch-calm-terracotta);
+
+  /* Tier 3: Default Typography = Professional Arabic 'Cairo' */
+  --font-heading: 'Cairo', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cairo', ui-monospace, monospace;
+
+  --glass-bg: rgba(248, 250, 254, 0.78);
+  --glass-border: rgba(1, 56, 166, 0.12);
+}
+
+html[dir="ltr"] {
+  --font-heading: 'Space Grotesk', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-canvas: oklch(15.2% 0.055 264.0);
+    --bg-surface: oklch(19.5% 0.068 263.5);
+    --bg-subtle: oklch(23.5% 0.075 262.5);
+    --text-primary: oklch(94.5% 0.015 256.0);
+    --text-heading: oklch(98.5% 0.008 256.0);
+    --text-muted: oklch(76.5% 0.032 256.0);
+    --brand-primary: oklch(64.5% 0.165 258.0);
+    --brand-primary-hover: oklch(71.0% 0.155 258.0);
+    --brand-accent-ink: oklch(85.2% 0.176 89.2);
+    --border-hairline: oklch(29.5% 0.065 262.0);
+    --glass-bg: rgba(2, 21, 69, 0.78);
+    --glass-border: rgba(218, 231, 251, 0.14);
+  }
+}
+
+html.dark {
+  --bg-canvas: oklch(15.2% 0.055 264.0);
+  --bg-surface: oklch(19.5% 0.068 263.5);
+  --bg-subtle: oklch(23.5% 0.075 262.5);
+  --text-primary: oklch(94.5% 0.015 256.0);
+  --text-heading: oklch(98.5% 0.008 256.0);
+  --text-muted: oklch(76.5% 0.032 256.0);
+  --brand-primary: oklch(64.5% 0.165 258.0);
+  --brand-primary-hover: oklch(71.0% 0.155 258.0);
+  --brand-accent-ink: oklch(85.2% 0.176 89.2);
+  --border-hairline: oklch(29.5% 0.065 262.0);
+  --glass-bg: rgba(2, 21, 69, 0.78);
+  --glass-border: rgba(218, 231, 251, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  html[dir="ltr"] {
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--text-heading);
+    text-wrap: balance;
+  }
+
+  /* Preserve zero letter-spacing in Arabic so Cairo ligatures never fracture */
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  html[dir="ltr"] h1,
+  html[dir="ltr"] h2,
+  html[dir="ltr"] h3,
+  html[dir="ltr"] h4 {
+    letter-spacing: -0.025em;
+  }
+
+  *:focus-visible {
+    outline: 2.5px solid var(--brand-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-ltr {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Apple HIG Scoped Liquid Glass — Functional Layer ONLY */
+.liquid-glass-bar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .liquid-glass-bar {
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 2px solid var(--brand-primary);
+  }
+}
+
+/* Swiss Registration Grid Backdrop */
+.press-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(1, 56, 166, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 56, 166, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html.dark .press-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(218, 231, 251, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(218, 231, 251, 0.05) 1px, transparent 1px);
+}
+
+.foil-gold-text {
+  background: linear-gradient(125deg, #B88600 0%, #FDC803 38%, #FFF3B0 52%, #FDC803 68%, #9E7200 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes visorBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+.visor-eye-anim {
+  transform-origin: center;
+  animation: visorBlink 5.5s infinite ease-in-out;
+}
+
+@keyframes studioFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.studio-float {
+  animation: studioFloat 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

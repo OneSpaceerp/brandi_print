@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>براندي برينت | لوحة البنرات الإعلانية متعددة المقاسات</title>
+  <link rel="stylesheet" href="/assets/design-tokens.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 24px;
+      background: #F8FAFE;
+      color: #0F1D3A;
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; display: grid; gap: 36px; }
+    h1, h2 { font-family: 'Cairo', sans-serif; font-weight: 800; margin: 0; color: #021545; }
+    .meta { font-size: 13px; font-weight: 700; color: #475569; margin-top: 6px; }
+    .banner-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 44px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 14px 32px rgba(2, 21, 69, 0.12);
+    }
+    .opt-midnight { background: linear-gradient(135deg, #021545 0%, #0138A6 100%); color: #FFFFFF; }
+    .opt-swiss { background: #FFFFFF; color: #021545; border: 2px solid #0138A6; }
+    .opt-editorial { background: #010B26; color: #FFFFFF; border: 1px solid #FDC803; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      background: #FDC803;
+      color: #021545;
+      margin-top: 18px;
+    }
+    .cta-cobalt { background: #0138A6; color: #FFFFFF; }
+    @media (max-width: 768px) {
+      .banner-frame { flex-direction: column; align-items: flex-start; padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>براندي برينت — التوجهات الفنية المعتمدة للبنرات والحملات الإعلانية</h1>
+      <p class="meta">مطابق لمنطقة الأمان المركزية (80%) • تباين لوني فائق AAA • خط Cairo الاحترافي • زر إجراء واضح</p>
+    </header>
+
+    <!-- Option 1 -->
+    <section>
+      <p class="meta" style="margin-bottom: 10px;">التوجه الأول • الكحلي الملكي والفويل الذهبي • <span dir="ltr">1500 &times; 500 px</span></p>
+      <div class="banner-frame opt-midnight">
+        <div style="max-width: 600px;">
+          <p style="font-size:13px; font-weight:800; color:#FDC803; margin:0 0 8px;">معايرة G7 للأوفست &bull; ختم حراري ذهبي</p>
+          <h2 style="color:#FFFFFF; font-size:34px; line-height:1.25;">بطاقات قطنية 600 جرام تُنفّذ وتُشحن خلال 48 ساعة.</h2>
+          <a href="/#configurator" class="cta">احسب التكلفة الفورية الآن &larr;</a>
+        </div>
+        <img src="/brand/brandi-bot-emblem.webp" alt="شخصية براندي برينت B-01" style="width: 190px; height: auto;" />
+      </div>
+    </section>
+
+    <!-- Option 2 -->
+    <section>
+      <p class="meta" style="margin-bottom: 10px;">التوجه الثاني • البساطة السويسرية البيضاء • <span dir="ltr">1584 &times; 396 px</span> (غلاف لينكدإن)</p>
+      <div class="banner-frame opt-swiss">
+        <div style="max-width: 620px;">
+          <p style="font-size:13px; font-weight:800; color:#8F6800; margin:0 0 8px;">برنامج الهوية المؤسسية المتكاملة (CIP)</p>
+          <h2 style="color:#021545; font-size:32px; line-height:1.25;">من تصميم الشعار ودليل الهوية إلى 12 قطعة مطبوعة متطابقة.</h2>
+          <a href="/#cip-studio" class="cta cta-cobalt">صمّم باقة هويتك المؤسسية &larr;</a>
+        </div>
+        <img src="/brand/logo-full.webp" alt="شعار براندي برينت الكامل" style="width: 170px; height: auto;" />
+      </div>
+    </section>
+
+    <!-- Option 3 -->
+    <section>
+      <p class="meta" style="margin-bottom: 10px;">التوجه الثالث • التايبوجرافي الجريء الداكن • <span dir="ltr">1200 &times; 400 px</span></p>
+      <div class="banner-frame opt-editorial">
+        <div style="max-width: 640px;">
+          <p style="font-size:13px; font-weight:800; color:#DAE7FB; margin:0 0 8px;">بدون تسجيل مسبق &bull; فحص مجاني بدقة 300 DPI</p>
+          <h2 style="color:#FDC803; font-size:36px; line-height:1.22;">ألوان نابضة بلا بهتان.. وقص ليزري بلا حواف بيضاء.</h2>
+          <a href="/#configurator" class="cta">افحص ملف تصميمك مجاناً &larr;</a>
+        </div>
+        <img src="/brand/brandi-bot-avatar.webp" alt="شاشة B-01 الذكية" style="width: 112px; height: 112px;" />
+      </div>
+    </section>
+  </div>
+</body>
+</html>

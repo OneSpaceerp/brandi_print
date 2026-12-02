@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>براندي برينت | العرض التقديمي الاستراتيجي وقدرات المطبعة</title>
+  <link rel="stylesheet" href="/assets/design-tokens.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --slide-bg: var(--primitive-color-cobalt-800);
+      --slide-surface: var(--primitive-color-cobalt-900);
+      --slide-text: var(--primitive-color-paper-white);
+      --slide-muted: var(--primitive-color-cobalt-100);
+      --color-primary: var(--primitive-color-cobalt-400);
+      --color-accent: var(--primitive-color-solar-500);
+      --color-accent-ink: var(--primitive-color-cobalt-800);
+      --typography-font-heading: 'Cairo', system-ui, sans-serif;
+      --typography-font-body: 'Cairo', system-ui, sans-serif;
+      --typography-font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; letter-spacing: 0; }
+    body {
+      background: var(--slide-surface);
+      color: var(--slide-text);
+      font-family: var(--typography-font-body);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 4px;
+      background: var(--color-accent);
+      transition: width 240ms ease-out;
+      z-index: 1000;
+    }
+
+    .slide-deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--slide-bg);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 56px 84px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 320ms ease-out;
+      background: var(--slide-bg);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-content {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-family: var(--typography-font-body);
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-weight: 800;
+    }
+
+    h1, h2 {
+      font-family: var(--typography-font-heading);
+      line-height: 1.25;
+      font-weight: 800;
+      max-width: 22ch;
+    }
+
+    h1 { font-size: clamp(30px, 4.8vw, 56px); }
+    h2 { font-size: clamp(24px, 3.8vw, 42px); }
+
+    p.lead {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--slide-muted);
+      max-width: 62ch;
+      line-height: 1.7;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .metric-card {
+      background: var(--slide-surface);
+      border: 1px solid var(--primitive-color-cobalt-600);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: right;
+    }
+
+    .metric-val {
+      font-family: var(--typography-font-heading);
+      font-size: clamp(24px, 3vw, 36px);
+      color: var(--color-accent);
+      font-weight: 800;
+    }
+
+    .metric-label {
+      font-size: 14px;
+      color: var(--slide-muted);
+      margin-top: 6px;
+      line-height: 1.65;
+    }
+
+    .chart-box {
+      width: min(100%, 720px);
+      height: clamp(210px, 36vh, 300px);
+      background: var(--slide-surface);
+      border: 1px solid var(--primitive-color-cobalt-600);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 28px;
+      border-radius: 12px;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .nav-controls {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1000;
+      background: var(--slide-surface);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primitive-color-cobalt-600);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--slide-text);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .slide-counter {
+      font-family: var(--typography-font-mono);
+      direction: ltr;
+      font-size: 13px;
+      color: var(--slide-muted);
+    }
+
+    @media (max-width: 768px) {
+      .slide { padding: 28px 20px 84px; }
+      .grid-3 { grid-template-columns: 1fr; gap: 12px; }
+      .metric-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <main class="slide-deck" aria-live="polite">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="slide-content">
+        <img src="/brand/brandi-bot-emblem.webp" alt="شعار الروبوت براندي برينت" style="width: 150px; height: auto;" />
+        <span class="eyebrow">براندي برينت • ملف القدرات والجودة 2026</span>
+        <h1>حيث يلتقي إبداع التصميم الجرافيكي بدقة الطباعة الهندسية</h1>
+        <p class="lead">
+          تكامل فريد بين تصميم الهوية المؤسسية ومعايرة الألوان القياسية، مع ورق قطني 600 جرام،
+          ختم حراري ذهبي، وطلاء حواف ملكي.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">02 • التحدي في السوق</span>
+        <h2>لماذا تفقد الكثير من العلامات التجارية بريقها عند الطباعة؟</h2>
+        <div class="grid-3">
+          <div class="metric-card">
+            <div class="metric-val">68%</div>
+            <div class="metric-label">من الشركات تعاني من اختلاف وتفاوت الألوان بين الشاشة والورق المطبوع.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3–5x</div>
+            <div class="metric-label">تكاليف إعادة طباعة مهدرة بسبب غياب هوامش القص (Bleed) وضعف دقة الشعارات.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">صفر</div>
+            <div class="metric-label">إرشاد فني مبسط في المطابع التقليدية المليئة بالمصطلحات المعقدة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">03 • منهجية براندي برينت</span>
+        <h2>استوديو إبداعي ومطبعة معايرة تحت سقف واحد بإشراف B-01</h2>
+        <div class="grid-3">
+          <div class="metric-card">
+            <div class="metric-val" dir="ltr">ΔE &lt; 1.1</div>
+            <div class="metric-label">معايرة لونية قياسية G7 تضمن تطابق الدرجات اللونية عبر كافة أنواع الورق والعلب.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val" dir="ltr">300+ DPI</div>
+            <div class="metric-label">فحص فوري للملفات مع معالجة وتمديد تلقائي مجاني لهوامش القص 3 مم.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">48 ساعة</div>
+            <div class="metric-label">خط إنتاج عاجل لتسليم البطاقات الفاخرة وستاندات المعارض في وقت قياسي.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Chart.js -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">04 • أثر المطبوعات الفاخرة</span>
+        <h2>الورق القطني الثقيل والفويل الذهبي يضاعفان تذكّر العلامة 3.4 مرات</h2>
+        <div class="chart-box">
+          <canvas id="recallChart" aria-label="رسم بياني يقارن معدل تذكر العلامة التجارية حسب نوع المطبوعات"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">05 • برنامج الهوية المؤسسية المتكاملة (CIP)</span>
+        <h2>منظومة من 12 قطعة مطبوعة متناغمة تعكس هيبة مؤسستك</h2>
+        <div class="grid-3">
+          <div class="metric-card">
+            <div class="metric-val">المطبوعات الرسمية</div>
+            <div class="metric-label">بطاقات 600 جرام بطلاء حواف ملكي، ورق مراسلات مائي، وأظرف وفولدرات مختومة بالذهب.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">التغليف الفاخر</div>
+            <div class="metric-label">علب تقديم صلبة بإغلاق مغناطيسي وحشوات مخصصة وملصقات رول معدنية.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">المعارض والكتب</div>
+            <div class="metric-label">ستاندات عرض معمارية مضادة للتوهج وكتالوجات فنية بخياطة مفتوحة 180 درجة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Chart.js -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">06 • مؤشرات الأداء والالتزام</span>
+        <h2>نسبة التزام 99.4% بمواعيد التسليم عبر مئات التشغيلات الفصلية</h2>
+        <div class="chart-box">
+          <canvas id="telemetryChart" aria-label="رسم بياني لنمو التشغيلات الطباعية الفصلية"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">07 • تجربة رقمية شاملة وميسّرة</span>
+        <h2>مصممة للمديرين الفنيين ورواد الأعمال على حد سواء</h2>
+        <div class="grid-3">
+          <div class="metric-card">
+            <div class="metric-val">بلا حواجز</div>
+            <div class="metric-label">تسعير فوري وفحص للملفات ومعاينة للتشطيبات دون إلزام بإنشاء حساب.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">حفظ ذكي</div>
+            <div class="metric-label">حفظ تلقائي محلي للإعدادات مع وضع خصوصية بضغطة واحدة للأجهزة المشتركة.</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">وضوح تام</div>
+            <div class="metric-label">شرح عربي سلس لكل مصطلح فني وتباين لوني معتمد وفق أعلى معايير الوصول.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="slide-content">
+        <span class="eyebrow">08 • ابدأ الآن</span>
+        <h2>صمّم مواصفات مطبوعاتك واطلب بروفتك الرقمية خلال 60 ثانية</h2>
+        <p class="lead">
+          لا يتم سداد أي مبلغ مسبقاً حتى تراجع وتعتمد البروفة الرقمية المعايرة بنفسك.
+        </p>
+        <a href="/#configurator" target="_top" class="cta-btn">افتح حاسبة الطباعة الفورية ←</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-controls" aria-label="التنقل بين الشرائح">
+    <button type="button" class="nav-btn" id="prevBtn" aria-label="الشريحة السابقة">→</button>
+    <span class="slide-counter"><span id="current">1</span> / <span id="total">8</span></span>
+    <button type="button" class="nav-btn" id="nextBtn" aria-label="الشريحة التالية">←</button>
+  </nav>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 1;
+    document.getElementById('total').textContent = total;
+
+    Chart.defaults.font.family = "'Cairo', sans-serif";
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const solarHex = rootStyles.getPropertyValue('--primitive-color-solar-500').trim() || '#FDC803';
+    const cobaltHex = rootStyles.getPropertyValue('--primitive-color-cobalt-400').trim() || '#437CE2';
+    const iceHex = rootStyles.getPropertyValue('--primitive-color-cobalt-100').trim() || '#DAE7FB';
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > total) n = total;
+      current = n;
+      slides.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+      document.getElementById('current').textContent = n;
+      document.getElementById('progressBar').style.width = ((n / total) * 100) + '%';
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showSlide(current - 1);
+    });
+    document.getElementById('nextBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showSlide(current + 1);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === ' ') { e.preventDefault(); showSlide(current + 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showSlide(current - 1); }
+    });
+
+    new Chart(document.getElementById('recallChart'), {
+      type: 'bar',
+      data: {
+        labels: ['إعلان رقمي عادي', 'منشور ورقي 90 جرام', 'بطاقة 350 جرام تقليدية', 'بطاقة براندي 600 جرام + فويل'],
+        datasets: [{
+          label: 'معدل تذكّر العلامة بعد 30 يوماً (%)',
+          data: [24, 38, 61, 84],
+          backgroundColor: [cobaltHex, cobaltHex, cobaltHex, solarHex],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: iceHex, font: { family: 'Cairo', weight: 'bold' } } } },
+        scales: {
+          x: { ticks: { color: iceHex, font: { family: 'Cairo', weight: '600' } }, grid: { display: false } },
+          y: { ticks: { color: iceHex }, grid: { color: 'rgba(218,231,251,0.12)' }, max: 100 }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('telemetryChart'), {
+      type: 'line',
+      data: {
+        labels: ['الربع الأول', 'الربع الثاني', 'الربع الثالث', 'الربع الرابع'],
+        datasets: [{
+          label: 'مشاريع الهوية والمطبوعات الفاخرة المنفذة',
+          data: [310, 485, 690, 940],
+          borderColor: solarHex,
+          backgroundColor: 'rgba(253, 200, 3, 0.16)',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: iceHex, font: { family: 'Cairo', weight: 'bold' } } } },
+        scales: {
+          x: { ticks: { color: iceHex, font: { family: 'Cairo', weight: '600' } }, grid: { display: false } },
+          y: { ticks: { color: iceHex }, grid: { color: 'rgba(218,231,251,0.12)' } }
+        }
+      }
+    });
+
+    showSlide(1);
+  </script>
+</body>
+</html>
